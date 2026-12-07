@@ -6,7 +6,6 @@ import {
   GitMerge,
   Zap,
   Layers,
-  LucideGithub,
   Network,
   GitBranch,
   MapPin,
@@ -21,6 +20,8 @@ import {
   BarChart2,
 } from "lucide-react";
 import { ALGORITHMS, CATEGORIES, AlgoId, AlgoMeta } from "../lib/algos";
+import { Cooked } from "../components/Brand";
+import { useT } from "../i18n";
 
 interface Props {
   onSelect: (id: AlgoId) => void;
@@ -57,6 +58,7 @@ function AlgoCard({
   onSelect: (id: AlgoId) => void;
   index: number;
 }) {
+  const t = useT();
   return (
     <motion.button
       initial={{ opacity: 0, y: 16 }}
@@ -83,14 +85,14 @@ function AlgoCard({
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-1.5 min-w-0">
           <span className="font-medium text-white text-sm truncate leading-tight">
-            {algo.name}
+            {t(algo.name)}
           </span>
           {algo.subtitle && (
             <span
               className="text-xs shrink-0"
               style={{ color: algo.accentColor }}
             >
-              · {algo.subtitle}
+              · {t(algo.subtitle)}
             </span>
           )}
         </div>
@@ -99,7 +101,7 @@ function AlgoCard({
             {algo.timeComplexity}
           </span>
           <span className="text-white/15 text-xs">·</span>
-          <span className="text-xs text-white/25 truncate">{algo.note}</span>
+          <span className="text-xs text-white/25 truncate">{t(algo.note)}</span>
         </div>
       </div>
 
@@ -115,27 +117,9 @@ function AlgoCard({
 }
 
 export default function Landing({ onSelect }: Props) {
+  const t = useT();
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      {/* Navbar */}
-      <nav className="border-b border-white/5 px-6 py-3 flex items-center justify-between sticky top-0 bg-gray-950/90 backdrop-blur z-10">
-        <div className="flex items-center gap-2">
-          <img src="/favicon.png" alt="logo" className="h-7 w-7" />
-          <span className="font-bold text-white tracking-tight text-sm">
-            Algorithms
-          </span>
-        </div>
-        <a
-          href="https://github.com/glasscubeio/algorithms"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5"
-        >
-          <LucideGithub size={15} />
-          <span className="hidden sm:block">GitHub</span>
-        </a>
-      </nav>
-
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-gray-950 text-white">
       {/* Hero */}
       <div className="max-w-4xl mx-auto px-6 pt-10 pb-8 text-center">
         <motion.div
@@ -145,19 +129,18 @@ export default function Landing({ onSelect }: Props) {
         >
           <div className="inline-flex items-center gap-2 text-xs text-white/40 bg-white/5 border border-white/10 rounded-full px-3 py-1 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            19 algorithms · Interactive · Browser-native
+            {t("19 algorithms · Interactive · Browser-native")}
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
             <span className="bg-linear-to-r from-white via-white/90 to-white/60 bg-clip-text text-transparent">
-              Algorithm{" "}
+              {t("Algorithm")}{" "}
             </span>
             <span className="bg-linear-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-              Visualizer
+              {t("Visualizer")}
             </span>
           </h1>
           <p className="text-sm text-white/40 max-w-md mx-auto">
-            Click any algorithm to launch the interactive visualization with
-            step-by-step code highlighting.
+            {t("Click any algorithm to launch the interactive visualization with step-by-step code highlighting.")}
           </p>
         </motion.div>
       </div>
@@ -175,7 +158,7 @@ export default function Landing({ onSelect }: Props) {
                 className="flex items-center gap-3 mb-3"
               >
                 <h2 className="text-xs font-semibold text-white/35 uppercase tracking-widest">
-                  {category}
+                  {t(category)}
                 </h2>
                 <div className="flex-1 h-px bg-white/5" />
                 <span className="text-xs text-white/20">{algos.length}</span>
@@ -197,8 +180,8 @@ export default function Landing({ onSelect }: Props) {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-5 text-center text-xs text-white/20">
-        Built with React, Vite, Tailwind CSS & Framer Motion
+      <footer className="border-t border-white/5 py-6 text-center text-xs text-white/40">
+        <Cooked />
       </footer>
     </div>
   );

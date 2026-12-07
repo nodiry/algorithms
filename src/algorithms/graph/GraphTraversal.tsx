@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ChevronRight, ChevronLeft, Shuffle } from 'lucide-react';
 import { Button } from '../../components/ui/button';
@@ -56,6 +57,7 @@ function cellVisual(
 }
 
 export default function GraphTraversal({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find(a => a.id === algorithm)!;
   const [grid, setGrid] = useState<CellBase[][]>(emptyGrid);
   const [start, setStart] = useState<[number, number]>(DEFAULT_START);
@@ -135,25 +137,25 @@ export default function GraphTraversal({ algorithm, onBack }: Props) {
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
-              <span className="text-xs text-white/30 hidden sm:block">{meta.note}</span>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
+              <span className="text-xs text-white/30 hidden sm:block">{t(meta.note)}</span>
             </div>
           </div>
           {frame && (
             <div className="flex items-center gap-2 text-xs text-white/40">
-              <span>Visited <span className="text-teal-400 font-mono">{frame.visited.size}</span></span>
+              <span>{t("Visited")} <span className="text-teal-400 font-mono">{frame.visited.size}</span></span>
               <span>·</span>
-              <span>Queue <span className="text-orange-400 font-mono">{frame.frontier.length}</span></span>
-              {frame.found && <Badge variant="success">Path found!</Badge>}
+              <span>{t("Queue")} <span className="text-orange-400 font-mono">{frame.frontier.length}</span></span>
+              {frame.found && <Badge variant="success">{t("Path found!")}</Badge>}
             </div>
           )}
         </div>
@@ -204,8 +206,8 @@ export default function GraphTraversal({ algorithm, onBack }: Props) {
 
           <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
 
-          <Button size="sm" variant="outline" onClick={genMaze}><Shuffle size={14} /> Maze</Button>
-          <Button size="sm" variant="outline" onClick={clearAll}><RotateCcw size={14} /> Clear</Button>
+          <Button size="sm" variant="outline" onClick={genMaze}><Shuffle size={14} /> {t("Maze")}</Button>
+          <Button size="sm" variant="outline" onClick={clearAll}><RotateCcw size={14} /> {t("Clear")}</Button>
 
           <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
 
@@ -218,7 +220,7 @@ export default function GraphTraversal({ algorithm, onBack }: Props) {
             style={{ backgroundColor: `${meta.accentColor}22`, borderColor: `${meta.accentColor}44`, color: meta.accentColor }}
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-            {isPlaying ? 'Pause' : isDone ? 'Re-run' : frameIdx >= 0 ? 'Resume' : 'Run'}
+            {isPlaying ? t("Pause") : isDone ? 'Re-run' : frameIdx >= 0 ? t("Resume") : t("Run")}
           </Button>
 
           <Button variant="ghost" size="icon" disabled={frameIdx <= 0}
@@ -231,11 +233,11 @@ export default function GraphTraversal({ algorithm, onBack }: Props) {
           </Button>
 
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button key={s.label} variant="ghost" size="sm" onClick={() => setSpeedIdx(i)}
                 className={speedIdx === i ? 'text-white bg-white/10' : 'text-white/40'}>
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -244,13 +246,13 @@ export default function GraphTraversal({ algorithm, onBack }: Props) {
         {/* Legend */}
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
           {[
-            ['bg-white', 'Current'],
-            ['bg-orange-400', 'Frontier'],
-            ['bg-teal-600', 'Visited'],
-            ['bg-yellow-400', 'Path'],
-            ['bg-emerald-500', 'Start'],
-            ['bg-red-500', 'End'],
-            ['bg-gray-600', 'Wall'],
+            ['bg-white', t("Current")],
+            ['bg-orange-400', t("Frontier")],
+            ['bg-teal-600', t("Visited")],
+            ['bg-yellow-400', t("Path")],
+            ['bg-emerald-500', t("Start")],
+            ['bg-red-500', t("End")],
+            ['bg-gray-600', t("Wall")],
           ].map(([bg, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-sm ${bg}`} />

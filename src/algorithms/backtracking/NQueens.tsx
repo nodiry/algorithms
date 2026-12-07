@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useRef, useEffect } from "react";
 import {
   Play,
@@ -25,6 +26,7 @@ const SPEEDS = [
 const N_OPTIONS = [4, 5, 6, 7, 8];
 
 export default function NQueens({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find((a) => a.id === algorithm)!;
   const [n, setN] = useState(6);
   const [frames, setFrames] = useState<NQueensFrame[]>([]);
@@ -80,16 +82,16 @@ export default function NQueens({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && (
@@ -105,10 +107,10 @@ export default function NQueens({ algorithm, onBack }: Props) {
                   variant="outline"
                   className="border-red-500/50 text-red-400"
                 >
-                  Backtracking
+                  {t("Backtracking")}
                 </Badge>
               )}
-              {frame.solved && <Badge variant="success">Solved!</Badge>}
+              {frame.solved && <Badge variant="success">{t("Solved!")}</Badge>}
             </div>
           )}
         </div>
@@ -187,12 +189,12 @@ export default function NQueens({ algorithm, onBack }: Props) {
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
             {isPlaying
-              ? "Pause"
+              ? t("Pause")
               : isDone
                 ? "Re-run"
                 : frameIdx >= 0
-                  ? "Resume"
-                  : "Run"}
+                  ? t("Resume")
+                  : t("Run")}
           </Button>
           <Button
             variant="ghost"
@@ -217,10 +219,10 @@ export default function NQueens({ algorithm, onBack }: Props) {
             <ChevronRight size={15} />
           </Button>
           <Button variant="ghost" size="sm" onClick={reset}>
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {t("Reset")}
           </Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button
                 key={s.label}
@@ -231,7 +233,7 @@ export default function NQueens({ algorithm, onBack }: Props) {
                   speedIdx === i ? "text-white bg-white/10" : "text-white/40"
                 }
               >
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -239,9 +241,9 @@ export default function NQueens({ algorithm, onBack }: Props) {
 
         <div className="flex flex-wrap gap-4 text-xs text-white/50 justify-center">
           {[
-            ["bg-teal-500/80", "Queen placed"],
-            ["bg-yellow-400/30", "Trying"],
-            ["bg-red-500/20", "Backtracking"],
+            ["bg-teal-500/80", t("Queen placed")],
+            ["bg-yellow-400/30", t("Trying")],
+            ["bg-red-500/20", t("Backtracking")],
           ].map(([bg, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className={`w-3 h-3 rounded ${bg}`} />

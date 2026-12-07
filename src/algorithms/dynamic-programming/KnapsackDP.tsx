@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useRef, useEffect } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Button } from '../../components/ui/button';
@@ -11,6 +12,7 @@ interface Props { algorithm: AlgoId; onBack: () => void; }
 const SPEEDS = [{ label: 'Slow', ms: 300 }, { label: 'Normal', ms: 80 }, { label: 'Fast', ms: 20 }];
 
 export default function KnapsackDP({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find(a => a.id === algorithm)!;
   const [frames, setFrames] = useState<KnapsackFrame[]>([]);
   const [frameIdx, setFrameIdx] = useState(-1);
@@ -62,19 +64,19 @@ export default function KnapsackDP({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> Back</Button>
+          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> {t("Back")}</Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && (
             <div className="text-xs text-white/40">
-              Capacity <span className="font-mono text-white">{W}</span> · Max value{' '}
+              {t("Capacity")} <span className="font-mono text-white">{W}</span> · {t("Max value")}{' '}
               <span style={{ color: meta.accentColor }} className="font-mono font-bold">
                 {frame.table[n]?.[W] ?? 0}
               </span>
@@ -87,7 +89,7 @@ export default function KnapsackDP({ algorithm, onBack }: Props) {
         <div className="flex gap-6 flex-wrap">
           {/* Items sidebar */}
           <div className="bg-gray-900 rounded-2xl border border-white/5 p-4 min-w-[160px]">
-            <p className="text-xs text-white/30 mb-3">Items</p>
+            <p className="text-xs text-white/30 mb-3">{t("Items")}</p>
             <div className="flex flex-col gap-2">
               {DEFAULT_ITEMS.map((item, i) => {
                 const isActive = frame?.currentCell?.[0] === i + 1;
@@ -149,7 +151,7 @@ export default function KnapsackDP({ algorithm, onBack }: Props) {
             }}
             style={{ backgroundColor: `${meta.accentColor}22`, borderColor: `${meta.accentColor}44`, color: meta.accentColor }}>
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-            {isPlaying ? 'Pause' : isDone ? 'Re-run' : frameIdx >= 0 ? 'Resume' : 'Run'}
+            {isPlaying ? t("Pause") : isDone ? 'Re-run' : frameIdx >= 0 ? t("Resume") : t("Run")}
           </Button>
           <Button variant="ghost" size="icon" disabled={frameIdx <= 0}
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.max(0, i - 1)); }}>
@@ -159,13 +161,13 @@ export default function KnapsackDP({ algorithm, onBack }: Props) {
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.min(frames.length - 1, i + 1)); }}>
             <ChevronRight size={15} />
           </Button>
-          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> Reset</Button>
+          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> {t("Reset")}</Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button key={s.label} variant="ghost" size="sm" onClick={() => setSpeedIdx(i)}
                 className={speedIdx === i ? 'text-white bg-white/10' : 'text-white/40'}>
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>

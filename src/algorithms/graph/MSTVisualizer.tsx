@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useRef, useEffect } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Button } from '../../components/ui/button';
@@ -25,6 +26,7 @@ function nodeColor(ni: number, frame: MSTFrame | null, accentColor: string): str
 }
 
 export default function MSTVisualizer({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find(a => a.id === algorithm)!;
   const [frames, setFrames] = useState<MSTFrame[]>([]);
   const [frameIdx, setFrameIdx] = useState(-1);
@@ -58,22 +60,22 @@ export default function MSTVisualizer({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> Back</Button>
+          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> {t("Back")}</Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && (
             <div className="flex items-center gap-2 text-xs text-white/40">
-              <span>MST edges <span className="text-green-400 font-mono">{frame.mstEdges.length}</span></span>
+              <span>{t("MST edges")} <span className="text-green-400 font-mono">{frame.mstEdges.length}</span></span>
               <span>·</span>
-              <span>Total weight <span style={{ color: meta.accentColor }} className="font-mono">{totalWeight}</span></span>
-              {frame.done && <Badge variant="success">MST complete!</Badge>}
+              <span>{t("Total weight")} <span style={{ color: meta.accentColor }} className="font-mono">{totalWeight}</span></span>
+              {frame.done && <Badge variant="success">{t("MST complete!")}</Badge>}
             </div>
           )}
         </div>
@@ -93,7 +95,7 @@ export default function MSTVisualizer({ algorithm, onBack }: Props) {
                   <line x1={from.x} y1={from.y} x2={to.x} y2={to.y}
                     stroke={stroke} strokeWidth={strokeWidth} opacity={opacity}
                     strokeLinecap="round" />
-                  <text x={mx} y={my - 4} textAnchor="middle" fill="#9ca3af" fontSize="11"
+                  <text x={mx} y={my - 4} textAnchor="middle" fill="var(--viz-label)" fontSize="11"
                     opacity={opacity}>{e.weight}</text>
                 </g>
               );
@@ -118,7 +120,7 @@ export default function MSTVisualizer({ algorithm, onBack }: Props) {
         {/* Current edge info */}
         {currentEdgeObj && (
           <div className="text-xs text-white/50 text-center">
-            Examining edge <span className="text-yellow-400">{currentEdgeObj.from} — {currentEdgeObj.to}</span>{' '}
+            {t("Examining edge")} <span className="text-yellow-400">{currentEdgeObj.from} — {currentEdgeObj.to}</span>{' '}
             (weight <span className="text-white font-mono">{currentEdgeObj.weight}</span>)
           </div>
         )}
@@ -136,7 +138,7 @@ export default function MSTVisualizer({ algorithm, onBack }: Props) {
             setIsPlaying(p => !p);
           }} style={{ backgroundColor: `${meta.accentColor}22`, borderColor: `${meta.accentColor}44`, color: meta.accentColor }}>
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-            {isPlaying ? 'Pause' : isDone ? 'Re-run' : frameIdx >= 0 ? 'Resume' : 'Run'}
+            {isPlaying ? t("Pause") : isDone ? 'Re-run' : frameIdx >= 0 ? t("Resume") : t("Run")}
           </Button>
           <Button variant="ghost" size="icon" disabled={frameIdx <= 0}
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.max(0, i - 1)); }}>
@@ -146,20 +148,20 @@ export default function MSTVisualizer({ algorithm, onBack }: Props) {
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.min(frames.length - 1, i + 1)); }}>
             <ChevronRight size={15} />
           </Button>
-          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> Reset</Button>
+          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> {t("Reset")}</Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button key={s.label} variant="ghost" size="sm" onClick={() => setSpeedIdx(i)}
                 className={speedIdx === i ? 'text-white bg-white/10' : 'text-white/40'}>
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
         </div>
 
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
-          {[[meta.accentColor,'MST Edge'],['#fbbf24','Current'],['#ef4444','Rejected']].map(([color, label]) => (
+          {[[meta.accentColor,t("MST Edge")],['#fbbf24',t("Current")],['#ef4444',t("Rejected")]].map(([color, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className="w-5 h-0.5 rounded" style={{ backgroundColor: color }} />{label}
             </span>

@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useCallback, useRef, useEffect } from "react";
 import {
   Play,
@@ -103,6 +104,7 @@ function cellVisual(
 }
 
 export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find((a) => a.id === algorithm)!;
   const [grid, setGrid] = useState<GridCell[][]>(emptyGrid);
   const [weights, setWeights] = useState<number[][]>(() =>
@@ -196,16 +198,16 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && (
@@ -223,7 +225,7 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
                   {frame.frontier.length}
                 </span>
               </span>
-              {frame.found && <Badge variant="success">Path found!</Badge>}
+              {frame.found && <Badge variant="success">{t("Path found!")}</Badge>}
             </div>
           )}
         </div>
@@ -235,7 +237,7 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
           style={{
             gridTemplateColumns: `repeat(${COLS}, 1fr)`,
             gap: "1px",
-            backgroundColor: "#111827",
+            backgroundColor: "var(--viz-grid)",
           }}
           onMouseLeave={() => {
             drawingRef.current = false;
@@ -256,7 +258,7 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
                 <div
                   key={`${r}-${c}`}
                   className={`aspect-square cursor-pointer transition-colors duration-75 ${bg} flex items-center justify-center`}
-                  style={{ fontSize: "7px", color: "rgba(255,255,255,0.5)" }}
+                  style={{ fontSize: "7px", color: "var(--viz-label)" }}
                   onMouseDown={() => {
                     drawingRef.current = true;
                     applyCell(r, c);
@@ -309,10 +311,10 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
           ))}
           <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
           <Button size="sm" variant="outline" onClick={genMaze}>
-            <Shuffle size={14} /> Maze
+            <Shuffle size={14} /> {t("Maze")}
           </Button>
           <Button size="sm" variant="outline" onClick={clearAll}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("Clear")}
           </Button>
           <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
           <Button
@@ -333,12 +335,12 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
             {isPlaying
-              ? "Pause"
+              ? t("Pause")
               : isDone
                 ? "Re-run"
                 : frameIdx >= 0
-                  ? "Resume"
-                  : "Run"}
+                  ? t("Resume")
+                  : t("Run")}
           </Button>
           <Button
             variant="ghost"
@@ -363,7 +365,7 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
             <ChevronRight size={15} />
           </Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button
                 key={s.label}
@@ -374,7 +376,7 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
                   speedIdx === i ? "text-white bg-white/10" : "text-white/40"
                 }
               >
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -382,14 +384,14 @@ export default function PathfindingVisualizer({ algorithm, onBack }: Props) {
 
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
           {[
-            ["bg-white", "Current"],
-            ["bg-orange-400", "Frontier"],
-            ["bg-teal-700", "Visited"],
-            ["bg-yellow-400", "Path"],
-            ["bg-emerald-500", "Start"],
-            ["bg-red-500", "End"],
-            ["bg-gray-600", "Wall"],
-            ["bg-blue-800", "High cost"],
+            ["bg-white", t("Current")],
+            ["bg-orange-400", t("Frontier")],
+            ["bg-teal-700", t("Visited")],
+            ["bg-yellow-400", t("Path")],
+            ["bg-emerald-500", t("Start")],
+            ["bg-red-500", t("End")],
+            ["bg-gray-600", t("Wall")],
+            ["bg-blue-800", t("High cost")],
           ].map(([bg, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-sm ${bg}`} />

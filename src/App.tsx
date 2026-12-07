@@ -2,6 +2,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlgoId } from "./lib/algos";
 import Landing from "./views/Landing";
+import { TopBar } from "./components/Brand";
+import { LangProvider } from "./i18n";
 import ConwaySquare from "./algorithms/cellular-automata/ConwaySquare";
 import ConwayHex from "./algorithms/cellular-automata/ConwayHex";
 import SortingVisualizer from "./algorithms/sorting/SortingVisualizer";
@@ -58,6 +60,8 @@ export default function App() {
   }
 
   return (
+    <LangProvider>
+    <TopBar />
     <AnimatePresence mode="wait">
       {active === null ? (
         <motion.div
@@ -81,5 +85,6 @@ export default function App() {
         </motion.div>
       )}
     </AnimatePresence>
+    </LangProvider>
   );
 }

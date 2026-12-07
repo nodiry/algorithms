@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useRef, useEffect } from "react";
 import {
   Play,
@@ -29,6 +30,7 @@ const SPEEDS = [
 ];
 
 export default function KMPVisualizer({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find((a) => a.id === algorithm)!;
   const [text, setText] = useState(DEFAULT_TEXT);
   const [pattern, setPattern] = useState(DEFAULT_PATTERN);
@@ -104,24 +106,24 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && (
             <div className="flex items-center gap-2 text-xs text-white/40">
               <Badge variant="outline">
                 {frame.phase === "failure"
-                  ? "Building failure table"
-                  : "Searching"}
+                  ? t("Building failure table")
+                  : t("Searching")}
               </Badge>
               {matchCount > 0 && (
                 <Badge variant="success">
@@ -137,7 +139,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
         {/* Inputs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-white/30 block mb-1">Text</label>
+            <label className="text-xs text-white/30 block mb-1">{t("Text")}</label>
             <input
               value={text}
               onChange={(e) => {
@@ -148,7 +150,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
             />
           </div>
           <div>
-            <label className="text-xs text-white/30 block mb-1">Pattern</label>
+            <label className="text-xs text-white/30 block mb-1">{t("Pattern")}</label>
             <input
               value={pattern}
               onChange={(e) => {
@@ -162,7 +164,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
 
         {/* Text display */}
         <div className="bg-gray-900 rounded-2xl border border-white/5 p-5 overflow-x-auto">
-          <p className="text-xs text-white/30 mb-3">Text</p>
+          <p className="text-xs text-white/30 mb-3">{t("Text")}</p>
           <div className="flex gap-1 flex-wrap">
             {text.split("").map((ch, i) => (
               <div
@@ -177,7 +179,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
 
         {/* Pattern display */}
         <div className="bg-gray-900 rounded-2xl border border-white/5 p-5 overflow-x-auto">
-          <p className="text-xs text-white/30 mb-3">Pattern</p>
+          <p className="text-xs text-white/30 mb-3">{t("Pattern")}</p>
           <div className="flex gap-1 mb-4 flex-wrap">
             {pattern.split("").map((ch, i) => (
               <div
@@ -189,7 +191,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
             ))}
           </div>
           <p className="text-xs text-white/30 mb-2">
-            Failure table (prefix function)
+            {t("Failure table (prefix function)")}
           </p>
           <div className="flex gap-1 flex-wrap">
             {pattern.split("").map((ch, i) => (
@@ -238,12 +240,12 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
             {isPlaying
-              ? "Pause"
+              ? t("Pause")
               : isDone
                 ? "Re-run"
                 : frameIdx >= 0
-                  ? "Resume"
-                  : "Run"}
+                  ? t("Resume")
+                  : t("Run")}
           </Button>
           <Button
             variant="ghost"
@@ -268,10 +270,10 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
             <ChevronRight size={15} />
           </Button>
           <Button variant="ghost" size="sm" onClick={reset}>
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {t("Reset")}
           </Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button
                 key={s.label}
@@ -282,7 +284,7 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
                   speedIdx === i ? "text-white bg-white/10" : "text-white/40"
                 }
               >
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -290,10 +292,10 @@ export default function KMPVisualizer({ algorithm, onBack }: Props) {
 
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
           {[
-            ["bg-yellow-500/40 border-yellow-400", "Active"],
-            ["bg-blue-500/30", "Matching"],
-            ["bg-red-500/40 border-red-400", "Mismatch"],
-            ["bg-teal-500/50", "Found"],
+            ["bg-yellow-500/40 border-yellow-400", t("Active")],
+            ["bg-blue-500/30", t("Matching")],
+            ["bg-red-500/40 border-red-400", t("Mismatch")],
+            ["bg-teal-500/50", t("Found")],
           ].map(([bg, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className={`w-3 h-3 rounded border ${bg}`} />

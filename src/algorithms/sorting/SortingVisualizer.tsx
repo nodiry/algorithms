@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Button } from '../../components/ui/button';
@@ -22,6 +23,7 @@ function barColor(i: number, f: SortFrame): string {
 const SPEEDS = [{ label: 'Slow', ms: 120 }, { label: 'Normal', ms: 30 }, { label: 'Fast', ms: 6 }];
 
 export default function SortingVisualizer({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find(a => a.id === algorithm)!;
   const [frames, setFrames] = useState<SortFrame[]>([]);
   const [frameIdx, setFrameIdx] = useState(0);
@@ -56,23 +58,23 @@ export default function SortingVisualizer({ algorithm, onBack }: Props) {
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
-              <span className="text-xs text-white/30 hidden sm:block">{meta.note}</span>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
+              <span className="text-xs text-white/30 hidden sm:block">{t(meta.note)}</span>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-white/40">
-            <span>Step <span className="text-white/70 font-mono">{frameIdx}</span>/<span className="font-mono">{frames.length - 1}</span></span>
+            <span>{t("Step")} <span className="text-white/70 font-mono">{frameIdx}</span>/<span className="font-mono">{frames.length - 1}</span></span>
             <span>·</span>
-            <span>Sorted <span className="text-emerald-400 font-mono">{frame?.sorted.length ?? 0}</span></span>
+            <span>{t("Sorted")} <span className="text-emerald-400 font-mono">{frame?.sorted.length ?? 0}</span></span>
           </div>
         </div>
       </div>
@@ -108,9 +110,9 @@ export default function SortingVisualizer({ algorithm, onBack }: Props) {
             style={{ backgroundColor: `${meta.accentColor}22`, borderColor: `${meta.accentColor}44`, color: meta.accentColor }}
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-            {isPlaying ? 'Pause' : isDone ? 'Replay' : 'Play'}
+            {isPlaying ? t("Pause") : isDone ? t("Replay") : t("Play")}
           </Button>
-          <Button variant="outline" size="sm" onClick={generate}><RotateCcw size={14} /> New Array</Button>
+          <Button variant="outline" size="sm" onClick={generate}><RotateCcw size={14} /> {t("New Array")}</Button>
           <Button variant="ghost" size="icon" disabled={frameIdx === 0}
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.max(0, i - 1)); }}>
             <ChevronLeft size={15} />
@@ -121,11 +123,11 @@ export default function SortingVisualizer({ algorithm, onBack }: Props) {
           </Button>
 
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button key={s.label} variant="ghost" size="sm" onClick={() => setSpeedIdx(i)}
                 className={speedIdx === i ? 'text-white bg-white/10' : 'text-white/40'}>
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -133,7 +135,7 @@ export default function SortingVisualizer({ algorithm, onBack }: Props) {
 
         {/* Legend */}
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
-          {[['#fbbf24','Comparing'],['#f87171','Swapping'],['#34d399','Sorted'],['#fb923c','Pivot'],['#334155','Unsorted']].map(([c,l]) => (
+          {[['#fbbf24',t("Comparing")],['#f87171',t("Swapping")],['#34d399',t("Sorted")],['#fb923c',t("Pivot")],['#334155',t("Unsorted")]].map(([c,l]) => (
             <span key={l} className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: c }} />
               {l}

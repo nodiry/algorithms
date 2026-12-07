@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useRef, useEffect } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Button } from '../../components/ui/button';
@@ -12,6 +13,7 @@ const SPEEDS = [{ label: 'Slow', ms: 500 }, { label: 'Normal', ms: 150 }, { labe
 const N_OPTIONS = [8, 12, 16, 20];
 
 export default function FibonacciDP({ algorithm, onBack }: Props) {
+  const t = useT();
   const meta = ALGORITHMS.find(a => a.id === algorithm)!;
   const [n, setN] = useState(12);
   const [frames, setFrames] = useState<FibFrame[]>([]);
@@ -52,14 +54,14 @@ export default function FibonacciDP({ algorithm, onBack }: Props) {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> Back</Button>
+          <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft size={16} /> {t("Back")}</Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-white">{meta.name}</h1>
+            <h1 className="text-sm font-semibold text-white">{t(meta.name)}</h1>
             <div className="flex items-center gap-2 mt-0.5">
               <Badge variant="outline">{meta.timeComplexity}</Badge>
-              <Badge variant="outline">{meta.spaceComplexity} space</Badge>
+              <Badge variant="outline">{meta.spaceComplexity} {t("space")}</Badge>
             </div>
           </div>
           {frame && frame.table[n] !== null && (
@@ -73,7 +75,7 @@ export default function FibonacciDP({ algorithm, onBack }: Props) {
       <div className="max-w-4xl mx-auto w-full px-4 py-6 flex flex-col gap-6">
         {/* DP table */}
         <div className="bg-gray-900 rounded-2xl border border-white/5 p-6 overflow-x-auto">
-          <p className="text-xs text-white/30 mb-4">Memoization table — F(i)</p>
+          <p className="text-xs text-white/30 mb-4">{t("Memoization table — F(i)")}</p>
           <div className="flex gap-2 min-w-max">
             {Array.from({ length: (frame?.n ?? n) + 1 }, (_, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
@@ -120,7 +122,7 @@ export default function FibonacciDP({ algorithm, onBack }: Props) {
             }}
             style={{ backgroundColor: `${meta.accentColor}22`, borderColor: `${meta.accentColor}44`, color: meta.accentColor }}>
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-            {isPlaying ? 'Pause' : isDone ? 'Re-run' : frameIdx >= 0 ? 'Resume' : 'Run'}
+            {isPlaying ? t("Pause") : isDone ? 'Re-run' : frameIdx >= 0 ? t("Resume") : t("Run")}
           </Button>
           <Button variant="ghost" size="icon" disabled={frameIdx <= 0}
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.max(0, i - 1)); }}>
@@ -130,20 +132,20 @@ export default function FibonacciDP({ algorithm, onBack }: Props) {
             onClick={() => { setIsPlaying(false); setFrameIdx(i => Math.min(frames.length - 1, i + 1)); }}>
             <ChevronRight size={15} />
           </Button>
-          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> Reset</Button>
+          <Button variant="ghost" size="sm" onClick={reset}><RotateCcw size={14} /> {t("Reset")}</Button>
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-white/30 mr-1">Speed:</span>
+            <span className="text-xs text-white/30 mr-1">{t("Speed")}:</span>
             {SPEEDS.map((s, i) => (
               <Button key={s.label} variant="ghost" size="sm" onClick={() => setSpeedIdx(i)}
                 className={speedIdx === i ? 'text-white bg-white/10' : 'text-white/40'}>
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
         </div>
 
         <div className="flex flex-wrap gap-4 text-xs text-white/50">
-          {[['bg-yellow-500/30 border-yellow-400','Current'],['bg-blue-500/30 border-blue-400','Reading'],['bg-teal-900/60 border-teal-700/50','Computed']].map(([cls, label]) => (
+          {[['bg-yellow-500/30 border-yellow-400',t("Current")],['bg-blue-500/30 border-blue-400',t("Reading")],['bg-teal-900/60 border-teal-700/50',t("Computed")]].map(([cls, label]) => (
             <span key={label} className="flex items-center gap-1.5">
               <span className={`w-4 h-4 rounded border ${cls}`} />{label}
             </span>

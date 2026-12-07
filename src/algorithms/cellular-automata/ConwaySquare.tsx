@@ -1,3 +1,4 @@
+import { useT } from '../../i18n';
 import { useState, useEffect, useCallback } from "react";
 import { Play, Pause, RotateCcw, Sparkles, ArrowLeft } from "lucide-react";
 import { Button } from "../../components/ui/button";
@@ -13,6 +14,7 @@ const SPEEDS = [
 ];
 
 export default function ConwaySquare({ onBack }: Props) {
+  const t = useT();
   const [dims, setDims] = useState({ rows: 24, cols: 52 });
 
   useEffect(() => {
@@ -102,26 +104,26 @@ export default function ConwaySquare({ onBack }: Props) {
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-white">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
+      <div className="sticky top-14 z-10 bg-gray-950/90 backdrop-blur border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={16} /> Back
+            <ArrowLeft size={16} /> {t("Back")}
           </Button>
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-semibold text-white">
-              Conway's Game of Life
+              {t("Conway's Game of Life")}
             </h1>
             <p className="text-xs text-white/40">
-              Square Grid · 8-neighbor (Moore)
+              {t("Square Grid")} · {t("8 neighbors (Moore)")}
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-white/40">
             <span>
-              Gen <span className="text-white/70 font-mono">{generation}</span>
+              {t("Gen")} <span className="text-white/70 font-mono">{generation}</span>
             </span>
             <span>·</span>
             <span>
-              Alive <span className="text-blue-400 font-mono">{alive}</span>
+              {t("Alive")} <span className="text-blue-400 font-mono">{alive}</span>
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -135,13 +137,13 @@ export default function ConwaySquare({ onBack }: Props) {
               }
             >
               {isRunning ? <Pause size={15} /> : <Play size={15} />}
-              {isRunning ? "Pause" : "Play"}
+              {isRunning ? t("Pause") : t("Play")}
             </Button>
             <Button variant="outline" size="sm" onClick={seed}>
-              <Sparkles size={15} /> Seed
+              <Sparkles size={15} /> {t("Seed")}
             </Button>
             <Button variant="outline" size="sm" onClick={reset}>
-              <RotateCcw size={15} /> Reset
+              <RotateCcw size={15} /> {t("Reset")}
             </Button>
           </div>
           {/* Speed */}
@@ -158,7 +160,7 @@ export default function ConwaySquare({ onBack }: Props) {
                     : "text-white/30"
                 }
               >
-                {s.label}
+                {t(s.label)}
               </Button>
             ))}
           </div>
@@ -172,7 +174,7 @@ export default function ConwaySquare({ onBack }: Props) {
           style={{
             gridTemplateColumns: `repeat(${cols}, 1fr)`,
             gap: "2px",
-            backgroundColor: "#0f172a",
+            backgroundColor: "var(--viz-grid)",
             padding: "2px",
             borderRadius: "8px",
           }}

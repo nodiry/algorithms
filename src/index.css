@@ -1,7 +1,41 @@
 @import "tailwindcss";
 
-html, body {
-  @apply bg-black text-white;
+:root {
+  --viz-grid: #0f172a;
+  --viz-dead: #1e293b;
+  --viz-edge: #374151;
+  --viz-label: #9ca3af;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --viz-grid: #cbd5e1;
+    --viz-dead: #e2e8f0;
+    --viz-edge: #94a3b8;
+    --viz-label: #475569;
+    --color-white: oklch(0.2 0.02 265);
+    --color-black: oklch(1 0 0);
+    --color-gray-950: oklch(0.985 0.002 250);
+    --color-gray-900: oklch(0.955 0.004 250);
+    --color-gray-800: oklch(0.91 0.006 250);
+    --color-gray-700: oklch(0.85 0.008 250);
+    --color-gray-600: oklch(0.72 0.01 250);
+    --color-gray-500: oklch(0.55 0.015 250);
+    --color-gray-300: oklch(0.4 0.02 250);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  @apply bg-gray-950 text-white;
+  overscroll-behavior: none;
 }
 
 .main {
