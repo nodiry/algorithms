@@ -10,7 +10,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-20 h-14 border-b border-white/5 bg-gray-950/90 backdrop-blur">
       <div className="mx-auto flex h-full max-w-screen-xl items-center justify-between gap-3 px-4">
-        <a href="https://glasscube.uz" className="flex min-w-0 items-center gap-2">
+        <a href="/" className="flex min-w-0 items-center gap-2">
           <img src="/favicon.png" alt="" className="size-7 shrink-0" />
           <span className="truncate text-sm font-bold tracking-tight">
             glasscube <span className="font-medium text-white/60">Algorithms</span>
@@ -46,12 +46,10 @@ export function Cooked() {
     <p>
       {before}
       <a
-        href="https://github.com/nodiry"
-        target="_blank"
-        rel="noreferrer"
+        href="https://glasscube.uz"
         className="text-white/70 underline underline-offset-4 hover:text-white"
       >
-        Nodiry
+        glasscube
       </a>
       {after}
     </p>
