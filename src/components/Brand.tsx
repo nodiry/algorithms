@@ -1,7 +1,7 @@
 import { Github } from "lucide-react";
 import { useLang } from "../i18n";
-import { COOKED, LANG_NAMES } from "../kitchen";
-import { LANGS, type Lang } from "../lang";
+import { COOKED } from "../kitchen";
+import { LangMenu } from "./LangMenu";
 
 const REPO = "https://github.com/nodiry/algorithms";
 
@@ -17,18 +17,7 @@ export function TopBar() {
           </span>
         </a>
         <nav className="flex shrink-0 items-center gap-1 text-sm text-white/60">
-          <select
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            aria-label="Language"
-            className="rounded-lg bg-transparent px-2 py-1.5 hover:bg-white/5 hover:text-white"
-          >
-            {LANGS.map((l) => (
-              <option key={l} value={l} className="bg-gray-900 text-white">
-                {LANG_NAMES[l]}
-              </option>
-            ))}
-          </select>
+          <LangMenu lang={lang} setLang={setLang} />
           <a
             href={REPO}
             target="_blank"
