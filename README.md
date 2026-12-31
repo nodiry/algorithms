@@ -1,15 +1,32 @@
-# Glasscube Algorithm Visualizer
+# Algorithm Visualizer
 
 An interactive algorithm visualizer SPA built with React 19, Vite, TypeScript, Tailwind CSS v4, and Framer Motion. Step through 19 algorithms with smooth frame-by-frame animations, synchronized code highlighting in TypeScript, Rust, and Java, and interactive controls.
 
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/glasscubeio/algorithms.git
+git clone https://github.com/nodiry/algorithms.git
 cd algorithms
 bun install
 bun run dev
 ```
+
+## Make it yours
+
+1. Clone it and copy `.env.example` to `.env`. On Vercel, add the same names in the project settings.
+2. Fill in the values. They are read at build time, so rebuild after a change:
+
+| Variable | What it changes |
+|---|---|
+| `VITE_APP_NAME` | Product name, in the header and the page title |
+| `VITE_COMPANY_NAME` | Name before the product name and in the footer. Empty hides the footer |
+| `VITE_COMPANY_URL` | Link to your main site. Empty hides it |
+| `VITE_REPO_URL` | GitHub link in the header. Empty hides it |
+| `VITE_LOGO_URL` | Logo and tab icon. Empty uses `public/logo.svg` |
+| `VITE_SITE_URL` | Public address of the UI, for search engines and link previews |
+| `VITE_ANALYTICS_URL` | Address of an analytics script. Empty loads nothing |
+
+`bun run check:brand` builds the app as "Acme" and fails if the original brand is still in it.
 
 ## 🗂 Project Structure
 
