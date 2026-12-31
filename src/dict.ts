@@ -3,20 +3,82 @@ import type { Lang } from "./lang";
 type Entry = Record<Exclude<Lang, "en">, string>;
 
 export const DICT: Record<string, Entry> = {
-  "19 algorithms · Interactive · Browser-native": {
-    ko: "알고리즘 19개 · 인터랙티브 · 브라우저에서 실행",
-    ru: "19 алгоритмов · Интерактивно · Прямо в браузере",
-    uz: "19 ta algoritm · Interaktiv · Brauzerning o'zida",
+  "See how": {
+    ko: "알고리즘이",
+    ru: "Смотрите, как",
+    uz: "Algoritmlar qanday",
   },
-  Algorithm: { ko: "알고리즘", ru: "Визуализатор", uz: "Algoritmlar" },
-  Visualizer: { ko: "시각화", ru: "алгоритмов", uz: "vizualizatori" },
-  "Click any algorithm to launch the interactive visualization with step-by-step code highlighting.":
-    {
-      ko: "알고리즘을 클릭하면 단계별 코드 하이라이트와 함께 인터랙티브 시각화가 시작됩니다.",
-      ru: "Нажмите на любой алгоритм, чтобы запустить интерактивную визуализацию с пошаговой подсветкой кода.",
-      uz: "Istalgan algoritmni bosing va kodni qadamma-qadam ajratib ko'rsatuvchi interaktiv vizualizatsiya ishga tushadi.",
-    },
+  "algorithms think.": {
+    ko: "생각하는 법.",
+    ru: "думают алгоритмы.",
+    uz: "fikrlashini ko'ring.",
+  },
+  "19 algorithms you can watch, pause and change, with the code lighting up at every step.": {
+    ko: "알고리즘 19개를 보고, 멈추고, 바꿔 보세요. 단계마다 해당 코드가 강조됩니다.",
+    ru: "19 алгоритмов, которые можно смотреть, ставить на паузу и менять, а код подсвечивается на каждом шаге.",
+    uz: "19 ta algoritmni tomosha qiling, to'xtating va o'zgartiring. Har qadamda kod ajratib ko'rsatiladi.",
+  },
+  "Pick an algorithm": {
+    ko: "알고리즘 고르기",
+    ru: "Выбрать алгоритм",
+    uz: "Algoritm tanlash",
+  },
+  "Surprise me": {
+    ko: "아무거나 보기",
+    ru: "Случайный",
+    uz: "Tasodifiy tanlash",
+  },
+  "Step by step": {
+    ko: "단계별 실행",
+    ru: "Шаг за шагом",
+    uz: "Qadamma-qadam",
+  },
+  "Code for every step": {
+    ko: "단계마다 코드",
+    ru: "Код для каждого шага",
+    uz: "Har qadam uchun kod",
+  },
+  "Your own speed": {
+    ko: "속도 조절",
+    ru: "Ваша скорость",
+    uz: "O'zingizga mos tezlik",
+  },
+  "Nothing to install": {
+    ko: "설치 필요 없음",
+    ru: "Без установки",
+    uz: "O'rnatish shart emas",
+  },
 
+  "Real algorithms, running now": {
+    ko: "진짜 알고리즘이 지금 실행 중이에요",
+    ru: "Настоящие алгоритмы, прямо сейчас",
+    uz: "Haqiqiy algoritmlar, hozir ishlayapti",
+  },
+  "Looks in every direction.": {
+    ko: "모든 방향을 살펴요.",
+    ru: "Ищет во все стороны.",
+    uz: "Hamma tomonga qaraydi.",
+  },
+  "Heads for the goal.": {
+    ko: "목표를 향해 가요.",
+    ru: "Идёт прямо к цели.",
+    uz: "Maqsadga qarab yuradi.",
+  },
+  "Shuffle": {
+    ko: "섞기",
+    ru: "Перемешать",
+    uz: "Aralashtirish",
+  },
+  "Splits the list around the red number.": {
+    ko: "빨간 숫자를 기준으로 나눠요.",
+    ru: "Делит список вокруг красного числа.",
+    uz: "Ro'yxatni qizil son atrofida bo'ladi.",
+  },
+  "No way through. Erase a wall.": {
+    ko: "길이 막혔어요. 벽을 지워 보세요.",
+    ru: "Пути нет. Сотрите стену.",
+    uz: "Yo'l yo'q. Devorni o'chiring.",
+  },
   "Cellular Automata": {
     ko: "셀룰러 오토마타",
     ru: "Клеточные автоматы",

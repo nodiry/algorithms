@@ -1,5 +1,10 @@
 import { motion } from "framer-motion";
 import {
+  ArrowDown,
+  Code,
+  Dices,
+  Gauge,
+  MousePointerClick,
   Hexagon,
   Grid2x2,
   ArrowUpDown,
@@ -21,11 +26,19 @@ import {
 } from "lucide-react";
 import { ALGORITHMS, CATEGORIES, AlgoId, AlgoMeta } from "../lib/algos";
 import { Cooked } from "../components/Brand";
+import { HeroDemo } from "../components/HeroDemo";
 import { useT } from "../i18n";
 
 interface Props {
   onSelect: (id: AlgoId) => void;
 }
+
+const FEATURES = [
+  { text: "Step by step", Icon: MousePointerClick },
+  { text: "Code for every step", Icon: Code },
+  { text: "Your own speed", Icon: Gauge },
+  { text: "Nothing to install", Icon: Zap },
+];
 
 const iconMap: Record<AlgoId, React.ReactNode> = {
   "conway-hex": <Hexagon size={16} />,
@@ -97,7 +110,7 @@ function AlgoCard({
           )}
         </div>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs font-mono text-white/30">
+          <span className="text-xs font-mono whitespace-nowrap text-white/30">
             {algo.timeComplexity}
           </span>
           <span className="text-white/15 text-xs">·</span>
@@ -120,33 +133,68 @@ export default function Landing({ onSelect }: Props) {
   const t = useT();
   return (
     <div className="min-h-[calc(100dvh-3.5rem)] bg-gray-950 text-white">
-      {/* Hero */}
-      <div className="max-w-4xl mx-auto px-6 pt-10 pb-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <div className="inline-flex items-center gap-2 text-xs text-white/40 bg-white/5 border border-white/10 rounded-full px-3 py-1 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {t("19 algorithms · Interactive · Browser-native")}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
-            <span className="bg-linear-to-r from-white via-white/90 to-white/60 bg-clip-text text-transparent">
-              {t("Algorithm")}{" "}
-            </span>
-            <span className="bg-linear-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-              {t("Visualizer")}
-            </span>
-          </h1>
-          <p className="text-sm text-white/40 max-w-md mx-auto">
-            {t("Click any algorithm to launch the interactive visualization with step-by-step code highlighting.")}
-          </p>
-        </motion.div>
-      </div>
+      <section className="relative overflow-hidden border-b border-white/5">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(var(--viz-edge)_1px,transparent_1px)] bg-size-[24px_24px] opacity-30 mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]"
+          aria-hidden
+        />
+        <div className="relative mx-auto grid min-h-[calc(100dvh-3.5rem)] max-w-6xl items-center gap-14 px-6 py-14 lg:grid-cols-[1fr_1.05fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-400">
+              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+              {t("Real algorithms, running now")}
+            </div>
+            <h1 className="mb-5 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              {t("See how")}
+              <br />
+              <span className="bg-linear-to-r from-violet-500 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                {t("algorithms think.")}
+              </span>
+            </h1>
+            <p className="mb-8 max-w-md text-base leading-relaxed text-white/60">
+              {t("19 algorithms you can watch, pause and change, with the code lighting up at every step.")}
+            </p>
+            <div className="mb-10 flex flex-wrap gap-3">
+              <a
+                href="#algorithms"
+                className="group flex items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-600 px-5 py-3 text-sm font-semibold text-[#fff] shadow-lg shadow-violet-500/25 transition-shadow hover:shadow-xl hover:shadow-violet-500/40"
+              >
+                {t("Pick an algorithm")}
+                <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
+              </a>
+              <button
+                onClick={() => onSelect(ALGORITHMS[Math.floor(Math.random() * ALGORITHMS.length)].id)}
+                className="flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/5"
+              >
+                <Dices size={16} />
+                {t("Surprise me")}
+              </button>
+            </div>
+            <ul className="grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/60">
+              {FEATURES.map(({ text, Icon }) => (
+                <li key={text} className="flex items-center gap-2">
+                  <Icon size={16} className="shrink-0 text-violet-400" />
+                  {t(text)}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <HeroDemo />
+          </motion.div>
+        </div>
+      </section>
 
       {/* Algorithm grid by category */}
-      <div className="max-w-5xl mx-auto px-6 pb-16 space-y-8">
+      <div id="algorithms" className="max-w-5xl mx-auto scroll-mt-14 px-6 py-16 space-y-8">
         {CATEGORIES.map((category) => {
           const algos = ALGORITHMS.filter((a) => a.category === category);
           return (
